@@ -1,5 +1,6 @@
 {
   "bar": {
+    "backgroundOpacity": 1,
     "centerAnchor": "omarchy.clock",
     "id": "charlieras262.floating-bar",
     "layout": {
@@ -9,14 +10,36 @@
         },
         {
           "birthYear": 1998,
-          "format": "dddd HH:mm",
+          "format": "ddd d MMM h:mm AP",
           "formatAlt": "d MMMM 'W'ww yyyy",
           "id": "omarchy.clock",
           "lifeExpectancy": 75,
           "verticalFormat": "HH\n—\nmm"
         },
         {
-          "id": "omarchy.keyboard-layout"
+          "id": "omarchy.elsewhen",
+          "cities": [
+            {
+              "name": "Guatemala",
+              "zone": "America/Guatemala"
+            },
+            {
+              "name": "Sao Paulo",
+              "zone": "America/Sao_Paulo"
+            },
+            {
+              "name": "London",
+              "zone": "Europe/London"
+            },
+            {
+              "name": "Dubai",
+              "zone": "Asia/Dubai"
+            },
+            {
+              "name": "Tokyo",
+              "zone": "Asia/Tokyo"
+            }
+          ]
         },
         {
           "id": "omarchy.weather"
@@ -25,6 +48,8 @@
           "id": "omarchy.system-update"
         }
       ],
+      "centerBegin": [],
+      "centerEnd": [],
       "left": [
         {
           "id": "charlieras262.pill-workspaces",
@@ -40,10 +65,16 @@
       ],
       "right": [
         {
-          "id": "charlieras262.omablur"
+          "id": "omarchy.keyboard-layout"
         },
         {
           "id": "omarchy.tray"
+        },
+        {
+          "id": "charlieras262.omablur"
+        },
+        {
+          "id": "flux"
         },
         {
           "id": "omarchy.agents"
@@ -55,6 +86,9 @@
           "id": "omarchy.network"
         },
         {
+          "id": "omarchy.mv7plus"
+        },
+        {
           "id": "omarchy.audio"
         },
         {
@@ -63,16 +97,23 @@
         {
           "id": "omarchy.power"
         }
-      ]
+      ],
+      "tray": []
     },
     "position": "top",
-    "transparent": false,
-    "backgroundOpacity": 1
+    "transparent": false
+  },
+  "dock": {
+    "visibility": "hidden"
   },
   "idle": {
     "lock": 300,
     "screensaver": 150
   },
-  "plugins": [],
+  "plugins": [
+    {
+      "id": "charlieras262.windows-launcher"
+    }
+  ],
   "version": 1
 }

@@ -25,6 +25,20 @@ require("hypr.autostart")
 -- Toggle config flags dynamically.
 require("default.hypr.toggles")
 
+-- Omarchy's glassy toggles (default.hypr.glass) force blur size/passes and load
+-- after hypr/looknfeel.lua, undoing Omablur's saved values on every reload.
+-- Re-apply Omablur's marked block from looknfeel.lua once the toggles are in.
+do
+  local f = io.open(os.getenv("HOME") .. "/.config/hypr/looknfeel.lua", "r")
+  if f then
+    local src = f:read("*a")
+    f:close()
+    local block = src:match("%-%- BEGIN charlieras262%.omablur\n(.-)%-%- END charlieras262%.omablur")
+    local chunk = block and load(block, "=omablur")
+    if chunk then pcall(chunk) end
+  end
+end
+
 -- Add any other personal Hyprland configuration below.
 
 -- Open specific apps on specific workspaces.
