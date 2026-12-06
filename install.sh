@@ -130,6 +130,12 @@ else
   echo "note: openrgb not installed (pacman -S openrgb) -- skipping RGB sync"
 fi
 
+echo "== theme-set hooks: owe and zapfast follow the Omarchy theme =="
+for hook in 10-owe-sync zapfast-theme; do
+  backup_and_copy "$SCRIPT_DIR/config/omarchy/hooks/theme-set.d/$hook" "$OMARCHY_CFG_DIR/hooks/theme-set.d/$hook"
+  chmod +x "$OMARCHY_CFG_DIR/hooks/theme-set.d/$hook"
+done
+
 echo "== post-update hook: reapply shell-opacity patches after 'omarchy update' =="
 omarchy hook install post-update "$SCRIPT_DIR/config/omarchy/hooks/post-update.d/reapply-shell-opacity-patches.sh" \
   || echo "warning: 'omarchy hook install' failed -- install it by hand: omarchy hook install post-update $SCRIPT_DIR/config/omarchy/hooks/post-update.d/reapply-shell-opacity-patches.sh"
