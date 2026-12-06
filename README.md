@@ -276,6 +276,9 @@ by `install.sh` -- it has to be re-derived per machine. See
 procedure, the exact commands, and a PCR11-vs-PCR7 gotcha that cost a couple
 of failed reboots to track down.
 
+If the prompt returns after an update, `system/fix-clevis-tpm.sh` fixes the
+clevis 24 case (missing `tpm2_*` tools in the initramfs); see the skill.
+
 ## About "keeping this updated with Omarchy"
 
 A script that automatically tracks Omarchy's own upstream changes isn't

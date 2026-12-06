@@ -128,6 +128,18 @@ the real one first: `lsblk -f | grep crypto_LUKS`.
    "clevis|tpm|pcr"` for what the TPM setup/measurement did on that boot
    before assuming the bind itself is wrong.
 
+## If it stops after an update (clevis 24)
+
+After the Omarchy 4.6 update (clevis 22 -> 24) the passphrase prompt came
+back although the keyslot and HOOKS were fine: `clevis-decrypt-tpm2` now
+also calls `tpm2_startauthsession` and `tpm2_policypcr`, which
+`mkinitcpio-clevis-hook` does not copy into the initramfs, so the TPM
+unlock failed. Fix without rebinding: run `sudo bash system/fix-clevis-tpm.sh`
+(adds `/etc/mkinitcpio.conf.d/zz-clevis-tpm2.conf` with
+`BINARIES+=(tpm2_startauthsession tpm2_policypcr)` and runs
+`limine-mkinitcpio`). If a later upgrade breaks it again, compare the
+binaries `/usr/bin/clevis-decrypt-tpm2` calls against what the hook adds.
+
 ## Keep this updated
 
 If the bootloader changes (e.g. away from Limine), the mkinitcpio HOOKS
